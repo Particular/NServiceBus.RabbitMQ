@@ -1,0 +1,13 @@
+The following trimming warnings are present in NServiceBus.Core.
+Changes that make this list longer should not be approved.
+-----
+
+src/NServiceBus.Transport.RabbitMQ/Administration/ManagementApi/ManagementClient.cs
+  IL2026: Using member 'System.Net.Http.Json.HttpClientJsonExtensions.GetFromJsonAsync<TValue>(HttpClient, String, CancellationToken)' which has 'RequiresUnreferencedCodeAttribute' can break functionality when trimming application code. JSON serialization and deserialization might require types that cannot be statically analyzed. Use the overload that takes a JsonTypeInfo or JsonSerializerContext, or make sure all of the required types are preserved.
+  IL2026: Using member 'System.Net.Http.Json.HttpClientJsonExtensions.PutAsJsonAsync<TValue>(HttpClient, String, TValue, CancellationToken)' which has 'RequiresUnreferencedCodeAttribute' can break functionality when trimming application code. JSON serialization and deserialization might require types that cannot be statically analyzed. Use the overload that takes a JsonTypeInfo or JsonSerializerContext, or make sure all of the required types are preserved.
+
+src/NServiceBus.Transport.RabbitMQ/Routing/ConventionalRoutingTopology.cs
+  IL2070: 'this' argument does not satisfy 'DynamicallyAccessedMemberTypes.Interfaces' in call to 'System.Type.GetInterfaces()'. The parameter 'type' of method 'NServiceBus.Transport.RabbitMQ.ConventionalRoutingTopology.SetupTypeSubscriptions(IChannel, Type, CancellationToken)' does not have matching annotations. The source value must declare at least the same requirements as those declared on the target location it is assigned to.
+
+src/NServiceBus.Transport.RabbitMQ/Routing/DefaultRoutingKeyConvention.cs
+  IL2070: 'this' argument does not satisfy 'DynamicallyAccessedMemberTypes.Interfaces' in call to 'System.Type.GetInterfaces()'. The parameter 'type' of method 'NServiceBus.Transport.RabbitMQ.DefaultRoutingKeyConvention.GetRoutingKey(Type, String)' does not have matching annotations. The source value must declare at least the same requirements as those declared on the target location it is assigned to.
