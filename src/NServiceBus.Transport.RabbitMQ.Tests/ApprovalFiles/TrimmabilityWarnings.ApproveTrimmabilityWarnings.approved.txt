@@ -1,0 +1,9 @@
+The following trimming warnings are present in NServiceBus.Core.
+Changes that make this list longer should not be approved.
+-----
+
+src/NServiceBus.Transport.RabbitMQ/Routing/ConventionalRoutingTopology.cs
+  IL2070: 'this' argument does not satisfy 'DynamicallyAccessedMemberTypes.Interfaces' in call to 'System.Type.GetInterfaces()'. The parameter 'type' of method 'NServiceBus.Transport.RabbitMQ.ConventionalRoutingTopology.SetupTypeSubscriptions(IChannel, Type, CancellationToken)' does not have matching annotations. The source value must declare at least the same requirements as those declared on the target location it is assigned to.
+
+src/NServiceBus.Transport.RabbitMQ/Routing/DefaultRoutingKeyConvention.cs
+  IL2070: 'this' argument does not satisfy 'DynamicallyAccessedMemberTypes.Interfaces' in call to 'System.Type.GetInterfaces()'. The parameter 'type' of method 'NServiceBus.Transport.RabbitMQ.DefaultRoutingKeyConvention.GetRoutingKey(Type, String)' does not have matching annotations. The source value must declare at least the same requirements as those declared on the target location it is assigned to.
