@@ -1,4 +1,4 @@
-The following trimming warnings are present in NServiceBus.Core.
+The following trimming warnings are present in NServiceBus.Transport.RabbitMQ.csproj.
 Changes that make this list longer should not be approved.
 -----
 

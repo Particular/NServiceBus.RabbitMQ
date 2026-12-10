@@ -19,10 +19,10 @@ using Particular.Approvals;
 // to approve new warnings in minor releases when truly necessary, but the goal is to
 // keep the list shrinking over time and never grow without deliberate justification.
 // Once all warnings are resolved and the approved file is empty, this test can be
-// deleted and trimming warnings can be enabled directly in NServiceBus.Core.csproj.
+// deleted and trimming warnings can be enabled directly in the project file.
 //
 // To enable the analyzer to see the warnings in your IDE, add this to the <PropertyGroup> at the
-// top of NServiceBus.Core.csproj:
+// top of the component project file:
 // <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
 //
 // See https://learn.microsoft.com/en-us/dotnet/core/deploying/trimming/prepare-libraries-for-trimming for more details.
@@ -61,6 +61,8 @@ public partial class TrimmabilityWarnings
         startInfo.ArgumentList.Add("-p:EnableTrimAnalyzer=true");
         startInfo.ArgumentList.Add("-p:TreatWarningsAsErrors=false");
         startInfo.ArgumentList.Add("-p:IsPackable=false");
+        startInfo.ArgumentList.Add("--no-incremental");
+        startInfo.ArgumentList.Add("--no-dependencies");
 
         using var process = Process.Start(startInfo)!;
 
@@ -85,7 +87,7 @@ public partial class TrimmabilityWarnings
             .OrderBy(g => g.Key, StringComparer.Ordinal);
 
         var result = new StringBuilder()
-            .AppendLine("The following trimming warnings are present in NServiceBus.Core.")
+            .AppendLine($"The following trimming warnings are present in {Path.GetFileName(projectPath)}.")
             .AppendLine("Changes that make this list longer should not be approved.")
             .AppendLine("-----");
 
