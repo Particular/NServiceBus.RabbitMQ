@@ -35,5 +35,3 @@ jobs:
           retention-days: 1
       - name: Attach artifacts to release
         uses: Particular/deployment-workflows/.github/actions/create-draft-release-with-assets@v1.0.0
-        with:
-          asset-paths: "nugets/"
